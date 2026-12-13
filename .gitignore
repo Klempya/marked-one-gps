@@ -480,3 +480,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Marked One GPS (portage Linux, branche linux)
+dist/

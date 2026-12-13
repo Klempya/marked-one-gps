@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Marked One GPS
+Comment=Shows your position in S.T.A.L.K.E.R. 2 on the stalker.vodka/map online map (Linux)
+# Replace @INSTALL_DIR@ with the absolute path of this repository, e.g. /opt/marked-one-gps
+Exec=@INSTALL_DIR@/marked-one-gps.sh
+Icon=@INSTALL_DIR@/marked-one-gps.png
+Terminal=true
+Type=Application
+Categories=Game;Utility;
+Keywords=stalker;gps;map;linux;

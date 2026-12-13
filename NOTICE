@@ -1,0 +1,20 @@
+Marked One GPS (Linux port)
+===========================
+
+Branch `linux` of this fork of "Stalker Vodka GPS" by Razzmatazzz:
+    https://github.com/Razzmatazzz/stalker-gps
+    commit 3783231862c01425fe72bdd53cc4be8d175f47d9 ("Version 1.6")
+
+Copyright (C) 2026 the Marked One GPS contributors — Linux port (StalkerGPS.Linux/)
+Copyright (C) Razzmatazzz                       — Stalker Vodka GPS, original version (StalkerGPS/, branch main)
+
+This software is free software distributed under the GNU General Public
+License version 2.0 (GPL-2.0) — see the LICENSE file at the root of this repository.
+
+The StalkerGPS/ directory is taken verbatim from the original project (branch main,
+identical to upstream). Only the files in StalkerGPS.Linux/ are new or modified for
+this port (see the headers of those files).
+
+The online map used is https://stalker.vodka/map (a separate project).
+S.T.A.L.K.E.R. is a trademark of GSC Game World; "Marked One" is the protagonist of
+S.T.A.L.K.E.R. 2: Heart of Chornobyl.
