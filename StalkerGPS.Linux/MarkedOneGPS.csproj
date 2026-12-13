@@ -1,0 +1,58 @@
+<!--
+  Marked One GPS — Linux port of Stalker Vodka GPS
+  Original project: https://github.com/Razzmatazzz/stalker-gps (GPL-2.0)
+  Linux port implemented by Mistral Large 4 (Mistral AI).
+  Copyright (C) 2026 the Marked One GPS contributors — distributed under GNU GPL-2.0, see LICENSE at the repo root.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Required for pointer-based memory reads (pread). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>StalkerGPS</RootNamespace>
+    <AssemblyName>marked-one-gps</AssemblyName>
+    <Version>1.6.0</Version>
+    <!-- Only the files listed explicitly are compiled: the shared code is linked from
+         ../StalkerGPS (the original project, at the root of this fork); only ProcessMemory is
+         replaced by the Linux version (Memory/LinuxProcessMemory.cs). -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <Description>Marked One GPS — live GPS for S.T.A.L.K.E.R. 2 on Linux: reads the player position and serves it to the stalker.vodka/map online map. Port of Stalker Vodka GPS (Razzmatazzz, GPL-2.0).</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Specific to the Linux port. -->
+    <Compile Include="Program.cs" />
+    <Compile Include="Memory/LinuxProcessMemory.cs" />
+
+    <!-- Shared code, linked verbatim from the original project at the root of this fork (../StalkerGPS). -->
+    <Compile Include="../StalkerGPS/Game/WorldRecords.cs" Link="Shared/Game/WorldRecords.cs" />
+    <Compile Include="../StalkerGPS/Localization/Localizer.cs" Link="Shared/Localization/Localizer.cs" />
+    <Compile Include="../StalkerGPS/Localization/Strings.cs" Link="Shared/Localization/Strings.cs" />
+    <Compile Include="../StalkerGPS/Memory/ModuleSection.cs" Link="Shared/Memory/ModuleSection.cs" />
+    <Compile Include="../StalkerGPS/Services/ArtifactTracker.cs" Link="Shared/Services/ArtifactTracker.cs" />
+    <Compile Include="../StalkerGPS/Services/BarricadeData.cs" Link="Shared/Services/BarricadeData.cs" />
+    <Compile Include="../StalkerGPS/Services/BarricadeTracker.cs" Link="Shared/Services/BarricadeTracker.cs" />
+    <Compile Include="../StalkerGPS/Services/MapControls.cs" Link="Shared/Services/MapControls.cs" />
+    <Compile Include="../StalkerGPS/Services/MapData.cs" Link="Shared/Services/MapData.cs" />
+    <Compile Include="../StalkerGPS/Services/MapSite.cs" Link="Shared/Services/MapSite.cs" />
+    <Compile Include="../StalkerGPS/Services/ObjectiveData.cs" Link="Shared/Services/ObjectiveData.cs" />
+    <Compile Include="../StalkerGPS/Services/PositionServer.cs" Link="Shared/Services/PositionServer.cs" />
+    <Compile Include="../StalkerGPS/Services/PositionTracker.cs" Link="Shared/Services/PositionTracker.cs" />
+    <Compile Include="../StalkerGPS/Services/QuestTracker.cs" Link="Shared/Services/QuestTracker.cs" />
+    <Compile Include="../StalkerGPS/Services/SettingsStore.cs" Link="Shared/Services/SettingsStore.cs" />
+    <Compile Include="../StalkerGPS/Services/WorldStateTracker.cs" Link="Shared/Services/WorldStateTracker.cs" />
+    <Compile Include="../StalkerGPS/Unreal/ReflectionLayout.cs" Link="Shared/Unreal/ReflectionLayout.cs" />
+    <Compile Include="../StalkerGPS/Unreal/UnrealResolver.cs" Link="Shared/Unreal/UnrealResolver.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Same names as in the original app, read by Localizer via GetManifestResourceStream. -->
+    <EmbeddedResource Include="../StalkerGPS/Localization/*.json" LogicalName="StalkerGPS.Localization.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>
